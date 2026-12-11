@@ -8,12 +8,10 @@ import { BlogReviewModel } from "../review/review.model";
 import type { ReviewMode } from "../shared/constants";
 import {
     BLOG_FIRST_PAGE,
-    BLOG_NONE,
     BLOG_PERMISSION_PLACEHOLDER,
     BLOG_USERS_PER_PAGE,
     BlogAuditEvents,
     BlogConfirmMessages,
-    BlogPermissions,
     BlogRoles,
     ReviewDecisions,
     ReviewMessages,
@@ -29,6 +27,7 @@ import {
     TEMPLATE_BLOG_SETTINGS_ROLES,
     TEMPLATE_BLOG_SETTINGS_USERS,
 } from "../shared/constants";
+import { BLOG_NONE, BlogPermissions } from "../shared/permissions";
 import type { BlogRole } from "../shared/types";
 import { BlogSettingsModel, permissionMatrixRoles } from "./settings.model";
 import { BLOG_PERMISSIONS } from "./settings.policy";

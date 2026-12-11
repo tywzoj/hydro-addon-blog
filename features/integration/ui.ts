@@ -1,13 +1,8 @@
 import type { Context, Handler } from "hydrooj";
 
 import { BlogSettingsModel } from "../settings/settings.model";
-import {
-    BlogPermissions,
-    ReviewModes,
-    ROUTE_BLOG_LIST_HOME,
-    ROUTE_BLOG_LIST_USER,
-    ROUTE_BLOG_REVIEW,
-} from "../shared/constants";
+import { ReviewModes, ROUTE_BLOG_LIST_HOME, ROUTE_BLOG_LIST_USER, ROUTE_BLOG_REVIEW } from "../shared/constants";
+import { BlogPermissions } from "../shared/permissions";
 
 export function applyBlogUI(ctx: Context) {
     ctx.on("handler/before", async (handler) => {

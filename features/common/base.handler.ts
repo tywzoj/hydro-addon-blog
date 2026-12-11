@@ -4,7 +4,8 @@ import { DiscussionNotFoundError, Handler, param, Types, UserModel, UserNotFound
 import { BlogModel } from "../articles/article.model";
 import { BlogSettingsModel } from "../settings/settings.model";
 import type { BlogPolicy } from "../settings/settings.policy";
-import { BlogConfirmMessages, BlogPermissions, ReviewMessages, SYSTEM_DOMAIN } from "../shared/constants";
+import { BlogConfirmMessages, ReviewMessages, SYSTEM_DOMAIN } from "../shared/constants";
+import { BlogPermissions } from "../shared/permissions";
 import type { BlogDoc } from "../shared/types";
 
 export class BlogBaseHandler extends Handler {

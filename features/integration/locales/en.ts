@@ -1,5 +1,4 @@
 import {
-    BLOG_PERMISSION_LABELS,
     BlogConfirmMessages,
     BlogMessages,
     ReviewMessages,
@@ -17,6 +16,7 @@ import {
     TEMPLATE_BLOG_EDIT,
     TEMPLATE_BLOG_LIST,
 } from "../../shared/constants";
+import { BLOG_PERMISSION_LABELS } from "../../shared/permissions";
 
 const messages = {
     "Article actions": "Article actions",

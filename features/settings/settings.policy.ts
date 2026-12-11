@@ -1,19 +1,14 @@
 import { CreateError, ForbiddenError, PRIV, PrivilegeError, ValidationError } from "hydrooj";
 
-import type { BlogAction, BlogPermission } from "../shared/constants";
-import {
-    ANONYMOUS_USER_ID,
-    BLOG_PERM,
-    BLOG_PERMISSION_LABELS,
-    BlogActions,
-    BlogMessages,
-    BlogPermissions,
-    ReviewMessages,
-} from "../shared/constants";
+import type { BlogAction } from "../shared/constants";
+import { ANONYMOUS_USER_ID, BlogActions, BlogMessages, ReviewMessages } from "../shared/constants";
+import type { BlogPermission } from "../shared/permissions";
+import { BLOG_PERM, BLOG_PERMISSION_LABELS, BlogPermissions } from "../shared/permissions";
 import type { BlogVisibility } from "../shared/types";
 
-export type { BlogAction, BlogPermission } from "../shared/constants";
-export { BLOG_ALL, BLOG_DEFAULT, BLOG_KNOWN, BLOG_PERM } from "../shared/constants";
+export type { BlogAction } from "../shared/constants";
+export type { BlogPermission } from "../shared/permissions";
+export { BLOG_ALL, BLOG_DEFAULT, BLOG_KNOWN, BLOG_PERM } from "../shared/permissions";
 
 export const BLOG_PERMISSIONS = Object.entries(BLOG_PERM).map(([name, bit], index) => ({
     name: name as BlogPermission,

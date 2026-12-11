@@ -11,13 +11,13 @@ import { publicationUpdate, reviewComment } from "../../features/review/review.p
 import { BlogSettingsModel } from "../../features/settings/settings.model";
 import { BlogPolicy } from "../../features/settings/settings.policy";
 import {
-    BLOG_PERM,
     DEFAULT_REVIEW_SETTINGS,
     ReviewDecisions,
     ReviewMessages,
     ReviewModes,
     ReviewReasons,
 } from "../../features/shared/constants";
+import { BLOG_PERM } from "../../features/shared/permissions";
 import type { BlogDoc, BlogReport } from "../../features/shared/types";
 import { makeBlog } from "../helpers/fixtures";
 import type { Handler } from "../helpers/hydro";

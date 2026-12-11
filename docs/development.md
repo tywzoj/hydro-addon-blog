@@ -98,6 +98,7 @@ queries, validation, defaults, error handling or operation ordering.
 ### Constants and Shared Types
 
 - Follow `features/shared/constants.ts`: centralize shared domain/protocol strings and meaningful numeric settings, and reuse them across models, handlers, frontend code, and localization instead of repeating literals.
+- Keep BigInt permission masks and their derived catalog in server-only `features/shared/permissions.ts`. Browser-safe constants must not import or re-export it; Hydro's Chrome 65 target does not support BigInt.
 - Prefer `as const` value objects for related values and derive literal unions with `typeof` and `keyof`. Reuse named types for repeated object shapes or `Pick`/union declarations; do not maintain a separate literal-type list for values already defined at runtime.
 - Keep constants at the smallest useful scope, and do not merge equal values with different meanings. Preserve persisted identifiers, permission bits, wire values, and defaults during extraction. Ordinary arithmetic, declarative template markup, and independent test expectations need not be replaced merely because the same text appears elsewhere.
 

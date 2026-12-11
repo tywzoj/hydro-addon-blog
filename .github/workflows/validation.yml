@@ -41,6 +41,42 @@ jobs:
         timeout-minutes: 5
         run: yarn test:coverage
 
+  e2e:
+    name: E2E (${{ matrix.shard }}/5, zero-based)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          corepack prepare --activate
+          yarn install
+
+      - name: Select E2E tests
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          FORCE_COLOR: "0"
+          # Discovery does not start Hydro or a browser.
+          HYDRO_E2E_URL: http://127.0.0.1:1
+          HYDRO_E2E_OUTPUT: ${{ runner.temp }}/e2e-discovery
+        run: |
+          yarn playwright test --project=blog --no-deps --list --reporter=list > "$RUNNER_TEMP/e2e-all.txt"
+          awk -v shard="$SHARD_INDEX" '/^  \[blog\]/ { if (i++ % 5 == shard) print }' \
+            "$RUNNER_TEMP/e2e-all.txt" > "$RUNNER_TEMP/e2e-selected.txt"
+          test -s "$RUNNER_TEMP/e2e-selected.txt"
+          cat "$RUNNER_TEMP/e2e-selected.txt"
+
       - name: End-to-end tests
         timeout-minutes: 20
-        run: yarn test:e2e
+        run: yarn test:e2e --project=blog --test-list "$RUNNER_TEMP/e2e-selected.txt"

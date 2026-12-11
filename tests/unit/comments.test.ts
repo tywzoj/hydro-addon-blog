@@ -7,7 +7,7 @@ import { BlogCommentHandler } from "../../features/comments/comment.handler";
 import { BlogCommentModel } from "../../features/comments/comment.model";
 import { initialSettings, resolveBlogPolicy } from "../../features/settings/settings.model";
 import { BlogPermissionError, BlogPolicy } from "../../features/settings/settings.policy";
-import { BLOG_DEFAULT, BLOG_PERM, BlogPermissions } from "../../features/shared/constants";
+import { BLOG_DEFAULT, BLOG_PERM, BlogPermissions } from "../../features/shared/permissions";
 import type { BlogCommentDoc } from "../../features/shared/types";
 import { makeBlog } from "../helpers/fixtures";
 import {

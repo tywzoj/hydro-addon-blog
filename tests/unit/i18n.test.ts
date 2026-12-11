@@ -5,7 +5,6 @@ import { applyBlogI18n } from "../../features/integration/i18n";
 import { SOURCE_TEXT_KEYS } from "../../features/integration/locales/catalog";
 import en from "../../features/integration/locales/en";
 import {
-    BLOG_PERMISSION_LABELS,
     BLOG_SETTINGS_PAGES,
     BlogMessages,
     ReviewMessages,
@@ -13,6 +12,7 @@ import {
     ROUTE_BLOG_REVIEW_DETAIL,
     ROUTE_BLOG_REVIEW_RESET,
 } from "../../features/shared/constants";
+import { BLOG_PERMISSION_LABELS } from "../../features/shared/permissions";
 
 function register() {
     const load = vi.fn<(language: string, messages: Record<string, string>) => void>();

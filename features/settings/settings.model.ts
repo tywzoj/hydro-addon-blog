@@ -6,11 +6,7 @@ import type { Collection } from "mongodb";
 
 import {
     ANONYMOUS_USER_ID,
-    BLOG_ALL,
-    BLOG_DEFAULT,
     BLOG_FIRST_PAGE,
-    BLOG_KNOWN,
-    BLOG_NONE,
     BLOG_SETTINGS_ID,
     BLOG_SETTINGS_VERSION,
     BLOG_USERS_PER_PAGE,
@@ -23,6 +19,7 @@ import {
     ReviewModes,
     SYSTEM_DOMAIN,
 } from "../shared/constants";
+import { BLOG_ALL, BLOG_DEFAULT, BLOG_KNOWN, BLOG_NONE } from "../shared/permissions";
 import type { BlogAssignment, BlogReviewSettings, BlogRole, BlogSettings } from "../shared/types";
 import type { BlogIdentity } from "./settings.policy";
 import { BlogPolicy } from "./settings.policy";

@@ -10,7 +10,6 @@ import type { ReviewDecision } from "../shared/constants";
 import {
     BLOG_REPORT_RATE_LIMIT,
     BlogAuditEvents,
-    BlogPermissions,
     REVIEW_PAGE_SIZE,
     ReviewDecisions,
     ReviewMessages,
@@ -22,6 +21,7 @@ import {
     ROUTE_BLOG_REVIEW_RESET,
     SYSTEM_DOMAIN,
 } from "../shared/constants";
+import { BlogPermissions } from "../shared/permissions";
 import type { BlogDoc } from "../shared/types";
 import { BlogReviewModel } from "./review.model";
 import { OptionalReviewComment } from "./review.policy";

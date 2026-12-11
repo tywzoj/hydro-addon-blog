@@ -14,7 +14,6 @@ import {
     BLOG_POSTS_PER_PAGE,
     BlogActions,
     BlogAuditEvents,
-    BlogPermissions,
     ListPageScenario,
     ReviewModes,
     ROUTE_BLOG_LIST_HOME,
@@ -28,6 +27,7 @@ import {
     TEMPLATE_BLOG_EDIT,
     TEMPLATE_BLOG_LIST,
 } from "../shared/constants";
+import { BlogPermissions } from "../shared/permissions";
 import type { BlogContentUpdate, BlogDoc } from "../shared/types";
 import { BlogModel } from "./article.model";
 import { articleForReader, articleForResponse } from "./article.projection";

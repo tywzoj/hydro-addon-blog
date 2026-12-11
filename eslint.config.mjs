@@ -158,6 +158,10 @@ export default defineConfig(
                             regex: "(?:^|/)features/(?!shared/)|(?:^|/)index(?:\\.ts)?$",
                             message: "Browser code may import shared contracts, not server modules or entry points.",
                         },
+                        {
+                            regex: "(?:^|/)shared/permissions(?:\\.ts)?$",
+                            message: "BigInt permission constants are server-only; keep them out of browser bundles.",
+                        },
                     ],
                 },
             ],

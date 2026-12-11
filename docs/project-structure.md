@@ -22,7 +22,8 @@ This repository is a fork of the official Hydro blog addon. It runs within a Hyd
 | `features/common/notifications.ts` | Shared rich-message delivery localized by recipient preference, with bulk language lookup and per-language recipient groups. |
 | `features/common/templates.ts` | Template-name conversion used by server handlers. |
 | `features/shared/types.ts` | Blog document/status, role/settings, and shared update/visibility types; type-only framework references. |
-| `features/shared/constants.ts` | Browser-safe routes/templates, roles, permission/action identifiers, messages, storage identifiers, and policy values. |
+| `features/shared/constants.ts` | Browser-safe routes/templates, roles, action identifiers, messages, storage identifiers, and policy values. |
+| `features/shared/permissions.ts` | Server-only BigInt permission masks, permission identifiers, labels, and defaults. |
 | `features/integration/i18n.ts` | Registers one fresh catalog per locale through Hydro; no translation data or fallback implementation. |
 | `features/integration/locales/{en,zh,zh_TW,ko}.ts` | Explicit per-language dictionaries with stable symbolic keys and unchanged application text. |
 | `features/integration/locales/catalog.ts` | Locale completeness contract and the existing English source-text fallback keys. |
@@ -68,7 +69,10 @@ in the composition root, never hidden in model constructors or import side effec
   hooks. Feature models do not depend on these adapters.
 - **Browser:** `frontend/` uses supported Hydro browser APIs, sibling frontend
   modules and shared contracts only. It must not import server feature modules,
-  even through a convenience barrel.
+  even through a convenience barrel. `shared/permissions.ts` is server-only:
+  Hydro targets Chrome 65, which cannot parse BigInt literals. Do not re-export
+  that catalog from browser-safe shared modules or rely on tree shaking to
+  remove its initialization.
 
 ESLint enforces these import boundaries alongside the Hydro-first dependency
 policy. The composition root imports the five feature entry points, which

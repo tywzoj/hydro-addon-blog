@@ -48,6 +48,16 @@ rejects missing and unknown translated keys. Locale data is not a custom
 translation engine: real-Hydro E2E checks the actual dialogs, stale-client-catalog
 fallback and recipient-language notifications.
 
+`frontend-build.test.ts` bundles all discovered frontend pages for Hydro's
+`chrome65` target in development and minified modes, rejects build warnings, and
+executes page registration without a BigInt global. It loads esbuild from the
+installed UI package's dependency context; Hydro does not expose a standalone
+public bundler API. The target and UI-export shim follow
+`packages/ui-default/backendlib/builder.ts` at official Hydro commit
+`b4638b5f6b8e4361b41ca69bc3ce9ffae6128f29` and installed UI 4.59.1.
+This tests addon bundling/registration, not real browser interactions or a
+complete Chrome 65 polyfill environment.
+
 The test boundary is intentionally explicit:
 
 - Vitest transforms actual addon TypeScript with legacy decorators enabled. The source imports remain mockable ES modules in the runner; application files are not rewritten to use `require`.
